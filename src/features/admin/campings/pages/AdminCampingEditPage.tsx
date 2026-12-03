@@ -18,6 +18,9 @@ import { getImageUrl } from "../../../../utils/getImageUrl";
 
 import type { CampingFormData } from "../schemas/campingSchema";
 
+/**
+ * Displays the management page for editing an existing camping.
+ */
 export default function AdminCampingEditPage() {
     const { campingId } = useParams();
     const navigate = useNavigate();
@@ -45,6 +48,11 @@ export default function AdminCampingEditPage() {
         );
     }
 
+    /**
+     * Submits the updated camping data.
+     *
+     * @param data - The validated camping form data.
+     */
     function handleSubmit(data: CampingFormData) {
         updateCampingMutation.mutate(
             {

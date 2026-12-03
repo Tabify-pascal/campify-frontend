@@ -35,6 +35,11 @@ const columns = [
     { key: "actions", label: "Acties" },
 ];
 
+/**
+ * Displays a paginated management overview of campings.
+ *
+ * Creation and deletion controls are restricted to administrators.
+ */
 export default function AdminCampingsPage() {
     const {
         data: campings = [],
@@ -54,6 +59,7 @@ export default function AdminCampingsPage() {
 
     const { data: auth } = useCurrentUser();
 
+    // Only administrators are shown camping creation and deletion controls.
     const isAdmin = auth?.user.role === "ADMIN";
 
     const [
@@ -64,6 +70,9 @@ export default function AdminCampingsPage() {
     const deleteCampingMutation =
         useDeleteCamping();
 
+    /**
+     * Deletes the selected camping.
+     */
     function handleConfirmDelete() {
         if (!campingToDelete) {
             return;

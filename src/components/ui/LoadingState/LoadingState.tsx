@@ -10,6 +10,12 @@ type Props = {
     message?: string;
 };
 
+/**
+ * Displays a loading indicator with an accessible status message.
+ *
+ * @param props - The loading state configuration.
+ * @param props.message - An optional loading message.
+ */
 export default function LoadingState({
     message = "Laden...",
 }: Props) {

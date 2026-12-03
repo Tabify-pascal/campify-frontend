@@ -20,6 +20,14 @@ type Props = {
     items: DetailItem[];
 };
 
+/**
+ * Displays a reusable section of labelled detail values
+ * using a semantic description list.
+ *
+ * @param props - The detail section configuration.
+ * @param props.title - The section heading.
+ * @param props.items - The detail values and their display settings.
+ */
 export default function AdminDetailSection({
     title,
     items,

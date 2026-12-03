@@ -27,6 +27,17 @@ type Props<TStatus extends string> = {
     onSubmit: (data: FormValues<TStatus>) => void;
 };
 
+/**
+ * Provides a form for updating the status of an item
+ * within the management area.
+ *
+ * @typeParam TStatus - The supported status values for the managed item.
+ * @param props - The status form configuration.
+ * @param props.defaultValue - The initial status of the item.
+ * @param props.options - The available status values and display labels.
+ * @param props.isSubmitting - Whether a status update is in progress.
+ * @param props.onSubmit - Callback receiving the submitted status data.
+ */
 export default function AdminStatusForm<TStatus extends string>({
     defaultValue,
     options,
@@ -45,6 +56,7 @@ export default function AdminStatusForm<TStatus extends string>({
 
     const statusField = "status" as Path<FormValues<TStatus>>;
 
+    // Ensure the validation message is compatible with FormError.
     const statusError = 
         typeof errors.status?.message === "string"
             ? errors.status.message

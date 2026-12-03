@@ -13,6 +13,9 @@ type Column = {
     label: string;
 };
 
+/**
+ * Defines pagination state and navigation behavior.
+ */
 type PaginationProps = {
     currentPage: number;
     totalPages: number;
@@ -28,6 +31,19 @@ type Props<T> = {
     pagination?: PaginationProps;
 };
 
+/**
+ * Displays a reusable management table with configurable columns,
+ * custom row rendering, an empty state and optional pagination.
+ *
+ * @typeParam T - The type of item displayed in the table.
+ * @param props - The table configuration.
+ * @param props.columns - The column identifiers and headings.
+ * @param props.items - The items displayed in the table.
+ * @param props.getKey - Function returning a unique key for each item.
+ * @param props.renderRow - Function rendering the table cells for an item.
+ * @param props.emptyMessage - The message displayed when no items are available.
+ * @param props.pagination - Optional pagination state and navigation callback.
+ */
 export default function AdminTable<T>({
     columns,
     items,

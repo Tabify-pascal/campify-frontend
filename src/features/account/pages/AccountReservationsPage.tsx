@@ -16,6 +16,12 @@ import PaymentCard from "../../reservations/components/PaymentCard/PaymentCard";
 
 import styles from "./AccountReservationsPage.module.css";
 
+/**
+ * Displays the customer's current and previous reservations,
+ * including reservation details, status and payment information.
+ *
+ * Handles loading, error and empty states.
+ */
 export default function AccountReservationsPage() {
     const {
         data: reservations = [],

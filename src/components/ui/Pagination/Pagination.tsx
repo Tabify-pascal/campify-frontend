@@ -12,11 +12,21 @@ type Props = {
     onPageChange: (page: number) => void;
 };
 
+/**
+ * Displays pagination controls for navigating between pages
+ * and highlights the currently selected page.
+ *
+ * @param props - The pagination configuration.
+ * @param props.currentPage - The currently selected page number.
+ * @param props.totalPages - The total number of available pages.
+ * @param props.onPageChange - Callback invoked with the requested page number.
+ */
 export default function Pagination({
     currentPage,
     totalPages, 
     onPageChange,
 }: Props) {
+    // No pagination on a single page
     if (totalPages <= 1){
         return null;
     }

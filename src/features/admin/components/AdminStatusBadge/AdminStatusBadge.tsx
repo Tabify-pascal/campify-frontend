@@ -6,6 +6,10 @@
 
 import styles from "./AdminStatusBadge.module.css";
 
+/**
+ * Defines the supported message and reservation statuses
+ * within the management area.
+ */
 type Status = 
     | "NEW"
     | "READ"
@@ -17,6 +21,9 @@ type Status =
     
 type Props = { status: Status;};
 
+/**
+ * Maps internal status values to Dutch display labels.
+ */
 const statusLabels: Record<Status, string> = {
     NEW: "Nieuw",
     READ: "Gelezen",
@@ -27,6 +34,13 @@ const statusLabels: Record<Status, string> = {
     COMPLETED: "Afgerond"
 };
 
+/**
+ * Displays a status badge with a localized label
+ * and status-specific styling.
+ *
+ * @param props - The status badge configuration.
+ * @param props.status - The status to display.
+ */
 export default function AdminStatusBadge({status}: Props) {
     const statusClass = styles[status.toLowerCase() as Lowercase<Status>];
 

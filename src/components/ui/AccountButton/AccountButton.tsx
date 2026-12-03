@@ -11,12 +11,17 @@ import { useCurrentUser } from "../../../features/auth/queries/useCurrentUser";
 import { canAccessAdmin } from "../../../features/auth/utils/roles";
 import styles from "./AccountButton.module.css";
 
+/**
+ * Displays an account navigation link based on the current
+ * user's authentication status and role.
+ */
 export default function AccountButton() {
     const {
         data,
         isLoading,
     } = useCurrentUser();
 
+     // Avoid displaying a login link before authentication is resolved.
     if (isLoading) {
         return null;
     }

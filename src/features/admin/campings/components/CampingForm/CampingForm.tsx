@@ -27,6 +27,17 @@ type Props = {
     submitLabel?: string;
 };
 
+/**
+ * Provides a reusable form for creating and editing campings,
+ * including schema validation and optional logo upload.
+ *
+ * @param props - The camping form configuration.
+ * @param props.defaultValues - Optional initial form values.
+ * @param props.currentLogoUrl - The optional URL of the existing logo.
+ * @param props.onSubmit - Callback receiving the validated form data.
+ * @param props.isSubmitting - Whether a save request is in progress.
+ * @param props.submitLabel - The optional submit button label.
+ */
 export default function CampingForm({
     defaultValues,
     currentLogoUrl,
