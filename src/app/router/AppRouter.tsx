@@ -76,6 +76,14 @@ import CampingsPage from "../../features/campings/pages/CampingsPage";
 import ProtectedAdminOnlyRoute from "../../features/auth/route/ProtectedAdminOnlyRoute";
 import CheckoutPage from "../../features/reservations/pages/CheckoutPage";
 
+/**
+ * Defines the application routes, layouts and role-based access rules.
+ *
+ * Public routes are accessible to all visitors.
+ * Account routes require an authenticated customer.
+ * Management routes require an administrator or manager.
+ * Selected management routes are restricted to administrators.
+ */
 const router = createBrowserRouter([
     {
         path: "/",
@@ -227,7 +235,7 @@ const router = createBrowserRouter([
                         path: "messages/:messageId",
                         element: <AdminMessageDetailPage />,
                     },
-
+                    // Restrict selected management features to administrators.
                     {
                         element: <ProtectedAdminOnlyRoute />,
                         children: [
@@ -267,6 +275,9 @@ const router = createBrowserRouter([
     },
 ]);
 
+/**
+ * Provides the application router to the React component tree.
+ */
 export default function AppRouter() {
     return <RouterProvider router={router} />;
 }

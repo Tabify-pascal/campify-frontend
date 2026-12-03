@@ -12,6 +12,14 @@ type Props = {
     label?: string;
 };
 
+/**
+ * Displays the currently stored image within a form.
+ *
+ * @param props - The image configuration.
+ * @param props.src - The image source URL.
+ * @param props.alt - The alternative text for the image.
+ * @param props.label - An optional label displayed above the image.
+ */
 export default function CurrentImage({
     src, 
     alt, 

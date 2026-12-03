@@ -11,6 +11,13 @@ type PageHeaderProps = {
     description: string;
 };
 
+
+/**
+ * Displays a page heading with a description.
+ *
+ * @param title - The main heading of the page.
+ * @param description - A short description of the page content.
+ */
 export default function PageHeader({
     title, 
     description,

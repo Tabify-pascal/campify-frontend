@@ -14,10 +14,18 @@ import { useCreateCamping } from "../mutations/useCreateCamping";
 
 import type { CampingFormData } from "../schemas/campingSchema";
 
+/**
+ * Displays the management page for creating a new camping.
+ */
 export default function AdminCampingCreatePage() {
     const navigate = useNavigate();
     const createCampingMutation = useCreateCamping();
 
+    /**
+     * Submits the new camping data.
+     *
+     * @param data - The validated camping form data.
+     */
     function handleSubmit(data: CampingFormData) {
         createCampingMutation.mutate(data, {
             onSuccess: () => {

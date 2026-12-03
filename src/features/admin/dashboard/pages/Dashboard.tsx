@@ -13,6 +13,12 @@ import { useAdminDashboardStats } from "../queries/useAdminDashboardStats";
 import styles from "./Dashboard.module.css";
 import LoadingState from "../../../../components/ui/LoadingState/LoadingState";
 
+/**
+ * Displays the management dashboard with summary statistics
+ * and navigation links to the corresponding management pages.
+ *
+ * Handles loading and error states while retrieving dashboard data.
+ */
 export default function AdminDashboardPage(){
     const { 
         data: stats,

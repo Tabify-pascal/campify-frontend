@@ -10,6 +10,10 @@ import styles from "./Header.module.css";
 import Button from "../../ui/Button/Button";
 import AccountButton from "../../ui/AccountButton/AccountButton";
 
+/**
+ * Displays the website header with primary navigation,
+ * account access and a reservation button.
+ */
 export default function Header() {
     return (
         <header className={styles.header}>

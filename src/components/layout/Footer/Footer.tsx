@@ -8,6 +8,10 @@ import { Link } from "react-router-dom";
 
 import styles from "./Footer.module.css";
 
+/**
+ * Displays the website footer with copyright information
+ * and links to informational pages.
+ */
 export default function Footer() {
     return (
         <footer className={styles.footer}>

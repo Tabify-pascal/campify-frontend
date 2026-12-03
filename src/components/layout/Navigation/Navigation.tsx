@@ -8,6 +8,10 @@ import { NavLink } from "react-router-dom";
 
 import styles from "./Navigation.module.css";
 
+/**
+ * Displays the website navigation and highlights
+ * links that match the current route.
+ */
 export default function Navigation() {
     return (
         <nav className={styles.nav} aria-label="Hoofdnavigatie">

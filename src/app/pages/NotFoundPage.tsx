@@ -6,6 +6,9 @@
 
 import { Link } from "react-router-dom";
 
+/**
+ * Displays a fallback page with a link to the home page.
+ */
 export default function NotFoundPage() {
     return (
         <main>

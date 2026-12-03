@@ -14,6 +14,16 @@ type Props = {
     disabled?: boolean;
 };
 
+/**
+ * Displays a visually distinct section for deleting an item.
+ *
+ * @param props - The danger section configuration.
+ * @param props.title - The section heading.
+ * @param props.description - An optional explanation of the action.
+ * @param props.buttonLabel - The label of the action button.
+ * @param props.onClick - Callback invoked when clicked.
+ * @param props.disabled - Whether the action button is disabled.
+ */
 export default function AdminDangerSection({
     title,
     description,

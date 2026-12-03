@@ -14,6 +14,14 @@ type Props = {
     label?: string;
 };
 
+/**
+ * Displays a navigation link for viewing item details
+ * within the management area.
+ *
+ * @param props - The view button configuration.
+ * @param props.to - The destination of the detail page.
+ * @param props.label - The accessible label and tooltip text.
+ */
 export default function AdminViewButton({
     to, 
     label = "Bekijken",

@@ -6,6 +6,9 @@
 
 import { z } from "zod";
 
+/**
+ * Defines the validation rules for creating and editing campings.
+ */
 export const campingSchema = z.object({
     name: z.string().min(1, "Naam is verplicht"),
     slug: z.string().min(1, "Slug is verplicht"),

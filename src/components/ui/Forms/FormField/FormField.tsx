@@ -18,6 +18,17 @@ type Props = {
     children: ReactNode;
 };
 
+/**
+ * Provides a form field layout with a label,
+ * input content and validation feedback.
+ *
+ * @param props - The form field configuration.
+ * @param props.label - The visible field label.
+ * @param props.htmlFor - The ID of the associated form input.
+ * @param props.error - An optional validation error message.
+ * @param props.hint - Optional instructions for the user.
+ * @param props.children - The form input or other field content.
+ */
 export default function FormField({
     label, 
     htmlFor,

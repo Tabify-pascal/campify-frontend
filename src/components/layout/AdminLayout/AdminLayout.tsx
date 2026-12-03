@@ -22,6 +22,10 @@ type NavigationItem = {
     roles: UserRole[];
 };
 
+/**
+ * Defines the management navigation items and the user roles
+ * for which each item is visible.
+ */
 const navigationItems: NavigationItem[] = [
     {
         label: "Dashboard",
@@ -60,8 +64,10 @@ const navigationItems: NavigationItem[] = [
     },
 ] as const;
 
-
-
+/**
+ * Provides the management layout with role-based navigation,
+ * a logout option and a content area for nested admin routes.
+ */
 export default function AdminLayout() {
     const navigate = useNavigate();
 
@@ -70,6 +76,10 @@ export default function AdminLayout() {
 
     const user = auth?.user;
 
+    /**
+     * Logs out the current user and redirects to the login page
+     * after a successful logout.
+     */
     function handleLogout() {
         logoutMutation.mutate(undefined, {
             onSuccess: () => {
@@ -80,6 +90,12 @@ export default function AdminLayout() {
         });
     }
 
+    /**
+     * Determines the CSS classes for a navigation link.
+     *
+     * @param isActive - Whether the navigation link is active.
+     * @returns A string containing the applicable CSS classes.
+     */
     function getNavLinkClass({
         isActive,
     }: {

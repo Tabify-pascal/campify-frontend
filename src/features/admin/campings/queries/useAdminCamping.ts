@@ -9,6 +9,13 @@ import { useQuery } from "@tanstack/react-query";
 import { getAdminCamping } from "../api/adminCampingApi";
 import { queryKeys } from "../../../../app/queryKeys";
 
+/**
+ * Fetches and caches the management details of a specific camping.
+ *
+ * @param campingId - The camping identifier, if available.
+ * @returns The query result containing camping data,
+ * loading status and error information.
+ */
 export function useAdminCamping(
     campingId: string | undefined
 ) {

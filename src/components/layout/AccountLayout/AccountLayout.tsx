@@ -11,10 +11,18 @@ import { useLogout } from "../../../features/auth/mutations/useLogout";
 
 import styles from "./AccountLayout.module.css";
 
+/**
+ * Provides the customer account layout with a logout option
+ * and a content area for nested account routes.
+ */
 export default function AccountLayout(){
     const navigate = useNavigate();
     const logoutMutation = useLogout();
 
+    /**
+     * Logs out the current user and redirects to the home page
+     * after a successful logout.
+     */
     function handleLogout() {
         logoutMutation.mutate(undefined, {
             onSuccess: () => {

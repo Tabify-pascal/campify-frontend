@@ -15,6 +15,12 @@ type Variables = {
     data: CampingFormData;
 };
 
+/**
+ * Updates a camping and synchronizes the query caches.
+ *
+ * @returns The mutation result containing update actions,
+ * request status and error information.
+ */
 export function useUpdateCamping() {
     const queryClient = useQueryClient();
 
@@ -23,6 +29,7 @@ export function useUpdateCamping() {
             updateCamping(id, data),
 
         onSuccess: async (updatedCamping) => {
+            // Update the management detail cache
             queryClient.setQueryData(
                 queryKeys.admin.campings.detail(
                     updatedCamping.id
@@ -30,6 +37,7 @@ export function useUpdateCamping() {
                 updatedCamping
             );
 
+            // Invalidate related camping queries.
             await Promise.all([
                 queryClient.invalidateQueries({
                     queryKey: queryKeys.admin.campings.all,
