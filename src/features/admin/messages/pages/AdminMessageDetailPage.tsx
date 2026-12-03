@@ -23,6 +23,13 @@ import AdminStatusForm from "../../components/AdminStatusForm/AdminStatusForm";
 import AdminDangerSection from "../../components/AdminDangerSection/AdminDangerSection";
 import LoadingState from "../../../../components/ui/LoadingState/LoadingState";
 
+/**
+ * Displays the details of a contact message and provides
+ * options for updating its status and deleting the message.
+ *
+ * Handles loading, retrieval errors, status update feedback
+ * and deletion confirmation.
+ */
 export default function AdminMessageDetailPage(){
     const {messageId} = useParams();
     const navigate = useNavigate();
@@ -55,6 +62,11 @@ export default function AdminMessageDetailPage(){
 
     const currentMessageId = messageId;
 
+    /**
+     * Submits a status update for the current contact message.
+     *
+     * @param data - The submitted message status data.
+     */
     function handleStatusSubmit(
         data: ContactMessageStatusFormData,
     ) {
@@ -64,10 +76,14 @@ export default function AdminMessageDetailPage(){
         });
     }
 
+    /**
+     * Deletes the current contact message.
+     */
     function handleDelete(){
         deleteMessageMutation.mutate(currentMessageId, {
             onSuccess: () => {
                 navigate("/admin/messages", {
+                    // Prevent back navigation to the deleted message detail page.
                     replace: true,
                 });
             },

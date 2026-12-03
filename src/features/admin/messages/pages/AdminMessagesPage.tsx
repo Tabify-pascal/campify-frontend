@@ -24,6 +24,12 @@ import LoadingState from "../../../../components/ui/LoadingState/LoadingState";
 
 import styles from "../../components/AdminIndex/AdminIndex.module.css";
 
+/**
+ * Displays a paginated management overview of contact messages,
+ * including their processing status and creation date.
+ *
+ * Provides access to message details and deletion actions.
+ */
 export default function AdminMessagePage() {
     const {
         data: messages = [],
@@ -52,6 +58,9 @@ export default function AdminMessagePage() {
     const [messageToDelete, setMessageToDelete] = useState<AdminContactMessage | null>(null);
     const deleteMessage = useDeleteMessage();
 
+    /**
+     * Deletes the selected contact message.
+     */
     function handleConfirmDelete() {
         if (!messageToDelete) {
             return

@@ -19,7 +19,15 @@ type Props = {
     submitLabel?: string;
 };
 
-
+/**
+ * Provides a form for creating and editing frequently asked questions.
+ *
+ * @param props - The FAQ form configuration.
+ * @param props.defaultValues - Optional initial form values.
+ * @param props.onSubmit - Callback receiving the validated form data.
+ * @param props.isSubmitting - Whether a save request is in progress.
+ * @param props.submitLabel - The optional submit button label.
+ */
 export default function FaqForm({
     defaultValues,
     onSubmit,

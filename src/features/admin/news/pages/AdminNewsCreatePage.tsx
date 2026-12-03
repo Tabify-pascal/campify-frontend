@@ -13,11 +13,24 @@ import NewsForm from "../components/NewsForm/NewsForm";
 import { useCreateNews } from "../mutations/useCreateNews";
 import type { NewsFormData } from "../schemas/newsSchema";
 
+/**
+ * Displays the management page for creating a new news item,
+ * including form submission and error feedback.
+ *
+ * Requires an image to be selected before submitting a creation request.
+ */
 export default function AdminNewsCreatePage() {
     const navigate = useNavigate();
     const createNewsMutation = useCreateNews();
 
+    /**
+     * Submits the new news item and redirects to the news overview
+     * after successful creation.
+     *
+     * @param data - The validated news form data.
+     */
     function handleSubmit(data: NewsFormData) {
+        // Prevent creation without an image while keeping image uploads optional for edits.
         if (!data.image?.[0]) {
             return;
         }

@@ -14,12 +14,20 @@ type Variables = {
     data: FaqFormData;
 }
 
+/**
+ * Provides a mutation for updating an FAQ item.
+ *
+ * @returns The mutation result containing update actions,
+ * request status and error information.
+ */
 export function useUpdateFaq(){
     const queryClient = useQueryClient();
     return useMutation({
         mutationFn: ({ id, data}: Variables)=> updateFaq(id, data),
         onSuccess: async(updatedFaq) => {
+            // Update the management detail cache with the returned FAQ data.
             queryClient.setQueryData(queryKeys.admin.faqs.detail(updatedFaq.id), updatedFaq);
+            // Invalidate related management and public FAQ queries.
             await Promise.all([
                 queryClient.invalidateQueries({ queryKey: queryKeys.admin.faqs.all}),
                 queryClient.invalidateQueries({ queryKey: queryKeys.faqs.all}),
