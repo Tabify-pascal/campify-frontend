@@ -15,7 +15,13 @@ import { useUpdateFaq } from "../mutations/useUpdateFaq";
 import type { FaqFormData } from "../schemas/faqSchema";
 import LoadingState from "../../../../components/ui/LoadingState/LoadingState";
 
-export default function AdminFaqEditPage(){
+/**
+ * Displays the management page for editing an existing
+ * frequently asked question.
+ *
+ * Handles loading, retrieval errors and update feedback.
+ */
+export default function AdminFaqEditPage() {
     const { faqId } = useParams();
     const navigate = useNavigate();
 
@@ -27,11 +33,11 @@ export default function AdminFaqEditPage(){
 
     const updateFaqMutation = useUpdateFaq();
 
-    if(isLoading) {
+    if (isLoading) {
         return <LoadingState message="FAQ's laden..." />;
     }
 
-    if(error || !faq || !faqId) {
+    if (error || !faq || !faqId) {
         return (
             <MessageCard
                 title="Vraag niet gevonden"
@@ -42,7 +48,12 @@ export default function AdminFaqEditPage(){
         );
     }
 
-    function handleSubmit(data: FaqFormData){
+    /**
+     * Submits the updated FAQ data.
+     *
+     * @param data - The validated FAQ form data.
+     */
+    function handleSubmit(data: FaqFormData) {
         updateFaqMutation.mutate(
             {
                 id: faqId!,

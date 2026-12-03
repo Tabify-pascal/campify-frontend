@@ -18,6 +18,11 @@ import type { NewsFormData } from "../schemas/newsSchema";
 import { getImageUrl } from "../../../../utils/getImageUrl";
 import LoadingState from "../../../../components/ui/LoadingState/LoadingState";
 
+/**
+ * Displays the management page for editing an existing news item.
+ *
+ * Handles loading, retrieval errors and update feedback.
+ */
 export default function AdminNewsEditPage(){
     const { newsId } = useParams();
     const navigate = useNavigate();
@@ -45,6 +50,12 @@ export default function AdminNewsEditPage(){
         );
     }
 
+    /**
+     * Submits the updated news data and redirects to the news
+     * overview after a successful update.
+     *
+     * @param data - The validated news form data.
+     */
     function handleSubmit(data: NewsFormData) {
         updateNewsMutation.mutate(
             {

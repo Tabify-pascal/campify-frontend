@@ -28,13 +28,24 @@ const columns = [
     { key: "actions", label: "Acties" },
 ];
 
+/**
+ * Displays a paginated management overview of frequently
+ * asked questions with creation, editing and deletion options.
+ *
+ * Handles loading, retrieval errors and deletion confirmation.
+ */
 export default function AdminFaqPage() {
     const { data: faqs = [], isLoading, error } = useAdminFaqs();
     const { currentPage, totalPages, paginatedItems, goToPage, } = usePagination({ items: faqs, itemsPerPage: 6 });
 
+    // Store the selected FAQ item while deletion confirmation is open.
     const [faqToDelete, setFaqToDelete] = useState<FaqItem | null>(null);
     const deleteFaqMutation = useDeleteFaq();
 
+    /**
+     * Deletes the selected FAQ item and closes the confirmation
+     * modal after successful deletion.
+     */
     function handleConfirmDelete() {
         if (!faqToDelete) {
             return;

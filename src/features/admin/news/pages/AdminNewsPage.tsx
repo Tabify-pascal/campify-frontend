@@ -32,6 +32,12 @@ const columns = [
         { key: "actions", label: "Acties"},
     ];
 
+/**
+ * Displays a paginated management overview of news items
+ * with creation, editing and deletion options.
+ *
+ * Handles loading, retrieval errors and deletion confirmation.
+ */
 export default function AdminNewsPage() {
     
     const {
@@ -53,6 +59,9 @@ export default function AdminNewsPage() {
     const [newsItemToDelete, setNewsItemToDelete] = useState<NewsItem | null>(null);
     const deleteNews = useDeleteNews();
 
+    /**
+     * Deletes the selected news item.
+     */
     function handleConfirmDelete() {
         if (!newsItemToDelete){
             return

@@ -13,16 +13,24 @@ import FaqForm from "../components/FaqForm/FaqForm";
 import { useCreateFaq } from "../mutations/useCreateFaq";
 import type { FaqFormData } from "../schemas/faqSchema";
 
-export default function AdminFaqCreatePage(){
+/**
+ * Displays the management page for creating a new frequently asked question.
+ */
+export default function AdminFaqCreatePage() {
     const navigate = useNavigate();
     const createFaqMutation = useCreateFaq();
 
-    function handleSubmit(data: FaqFormData){
+    /**
+     * Submits the new FAQ data.
+     *
+     * @param data - The validated FAQ form data.
+     */
+    function handleSubmit(data: FaqFormData) {
         createFaqMutation.mutate(data, {
             onSuccess: () => {
                 navigate("/admin/faqs");
             },
-        });    
+        });
     }
 
     return (

@@ -15,8 +15,6 @@ import { newsSchema, type NewsFormData, type NewsFormInput } from "../../schemas
 
 import styles from "./NewsForm.module.css";
 
-
-
 type Props = {
   defaultValues?: Partial<NewsFormInput>;
   currentImageUrl?: string;
@@ -26,6 +24,16 @@ type Props = {
   onSubmit: (data: NewsFormData) => void;
 };
 
+/**
+ * Provides a reusable form for creating and editing news items.
+ *
+ * @param props - The news form configuration.
+ * @param props.defaultValues - Optional initial form values.
+ * @param props.currentImageUrl - The optional URL of the existing image.
+ * @param props.isSubmitting - Whether a save request is in progress.
+ * @param props.submitLabel - The optional submit button label.
+ * @param props.onSubmit - Callback receiving the validated form data.
+ */
 export default function NewsForm({
   defaultValues,
   currentImageUrl,

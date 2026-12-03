@@ -14,13 +14,21 @@ type Variables = {
     data: NewsFormData;
 };
 
+/**
+ * Provides a mutation for updating a news item.
+ *
+ * @returns The mutation result containing update actions,
+ * request status and error information.
+ */
 export function useUpdateNews() {
     const queryClient = useQueryClient();
 
     return useMutation({
         mutationFn: ({ id, data }: Variables) => updateNews(id, data),
         onSuccess: async (updatedNews) => {
+            // Update the management detail cache with the returned news data.
             queryClient.setQueryData(queryKeys.admin.news.detail(updatedNews.id), updatedNews);
+            // Invalidate related news queries and dashboard statistics.
             await Promise.all([
                 queryClient.invalidateQueries({ queryKey: queryKeys.admin.news.all }),
                 queryClient.invalidateQueries({ queryKey: queryKeys.news.all }),
