@@ -20,6 +20,11 @@ import { useCampings } from "../../campings/queries/useCampings";
 import styles from "./ContactPage.module.css"
 import FormField from "../../../components/ui/Forms/FormField/FormField";
 
+/**
+ * Displays the public contact page with contact information.
+ *
+ * Resets the form after successful message submission.
+ */
 export default function ContactPage() {
     const createMessageMutation = useCreateContactMessage();
     const {
@@ -38,6 +43,7 @@ export default function ContactPage() {
         },
     });
 
+    // Retrieve the available campings for the contact form selection.
     const {
         data: campings = [],
     } = useCampings();
