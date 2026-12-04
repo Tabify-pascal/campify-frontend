@@ -13,6 +13,11 @@ import { usePagination } from "../../../hooks/usePagination";
 import Pagination from "../../../components/ui/Pagination/Pagination";
 import LoadingState from "../../../components/ui/LoadingState/LoadingState";
 
+/**
+ * Displays a paginated overview of frequently asked questions.
+ *
+ * Handles loading and retrieval errors.
+ */
 export default function FaqPage(){
     const { 
         data: faqItems = [],

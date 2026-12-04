@@ -14,6 +14,10 @@ import { usePagination } from "../../../hooks/usePagination";
 import Pagination from "../../../components/ui/Pagination/Pagination";
 import LoadingState from "../../../components/ui/LoadingState/LoadingState";
 
+/**
+ * Displays an overview of news articles.
+ *
+ */
 export default function NewsPage() {
     const {
         data: newsItems = [],

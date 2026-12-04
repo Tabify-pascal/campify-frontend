@@ -17,6 +17,12 @@ import { formatDate } from "../../../utils/formatDate";
 
 import styles from "./CheckoutPage.module.css";
 
+/**
+ * Displays the checkout page for an existing reservation.
+ *
+ * Provides access to the simulated payment process and
+ * handles loading, retrieval errors and missing reservations.
+ */
 export default function CheckoutPage() {
     const { reservationId } = useParams();
 
@@ -121,6 +127,12 @@ export default function CheckoutPage() {
     );
 }
 
+/**
+ * Formats a numeric amount as euros using Dutch locale conventions.
+ *
+ * @param value - The amount in euros.
+ * @returns The formatted currency string.
+ */
 function formatCurrency(value: number) {
     return new Intl.NumberFormat("nl-NL", {
         style: "currency",

@@ -7,6 +7,13 @@
 import type { PaymentStatus } from "./PaymentStatus";
 import type { ReservationStatus } from "./ReservationStatus";
 
+/**
+ * Represents a reservation returned by the API, including
+ * customer details, stay information, optional notes,
+ * reservation status, payment status and total price.
+ *
+ * Provides the base reservation model for related reservation types.
+ */
 export type Reservation = {
     id: string;
     firstName: string;

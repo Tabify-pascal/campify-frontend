@@ -4,6 +4,11 @@
  * @since 2026-07-09
  */
 
+/**
+ * Represents a news article returned by the API.
+ *
+ * Shared between the public website and the management area.
+ */
 export type NewsItem = {
     id: string;
     title: string;
