@@ -14,6 +14,13 @@ type Props = {
     newsItem: NewsItem;
 };
 
+/**
+ * Displays a news summary card with an image, publication date,
+ * title, excerpt and a link to the full news article.
+ *
+ * @param props - The news card configuration.
+ * @param props.newsItem - The news item to display.
+ */
 export default function NewsCard({ newsItem }: Props){
     return (
         <article className={styles.card}>

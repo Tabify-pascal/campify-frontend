@@ -13,9 +13,23 @@ type Props = {
     items: FaqItem[];
 };
 
+/**
+ * Displays frequently asked questions in an interactive accordion.
+ *
+ * Initially expands the first item, if available, and allows
+ * at most one answer to be expanded at a time.
+ *
+ * @param props - The accordion configuration.
+ * @param props.items - The FAQ items to display.
+ */
 export default function FaqAccordion({ items }: Props) {
     const [openItemId, setOpenItemId] = useState<string | null>(items[0]?.id ?? null);
 
+    /**
+     * Toggles the selected FAQ item.
+     *
+     * @param itemId - The unique identifier of the selected FAQ item.
+     */
     function toggleItem(itemId: string) {
         setOpenItemId((currentItemId) =>
             currentItemId === itemId ? null : itemId

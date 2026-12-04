@@ -6,6 +6,9 @@
 
 import { z } from "zod";
 
+/**
+ * Defines the validation rules for reservation form data.
+ */
 export const reservationSchema = z.object({
     firstName: z.string().min(1, "Voornaam is verplicht"),
     lastName: z.string().min(1, "Achternaam is verplicht"),
@@ -17,5 +20,14 @@ export const reservationSchema = z.object({
     notes: z.string().optional(),
 });
 
+/**
+ * Represents the reservation form data before schema
+ * validation and type coercion.
+ */
 export type ReservationFormInput = z.input<typeof reservationSchema>;
+
+/**
+ * Represents the reservation form data after schema
+ * validation and type coercion.
+ */
 export type ReservationFormData = z.output<typeof reservationSchema>;

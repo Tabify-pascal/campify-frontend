@@ -10,6 +10,9 @@ import Button from "../../../components/ui/Button/Button";
 
 import styles from "./ConfirmationPage.module.css";
 
+/**
+ * Displays the reservation and payment confirmation page.
+ */
 export default function ConfirmationPage() {
     return (
         <section className={styles.card}>

@@ -15,6 +15,12 @@ type Variables = {
     paymentStatus: PaymentStatus;
 };
 
+/**
+ * Provides a mutation for updating the payment status of a reservation.
+ *
+ * @returns The mutation result containing payment update actions,
+ * request status and error information.
+ */
 export function useUpdatePaymentStatus() {
     const queryClient = useQueryClient();
 

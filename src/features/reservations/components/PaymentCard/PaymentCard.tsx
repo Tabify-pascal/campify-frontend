@@ -15,6 +15,17 @@ type PaymentCardProps = {
     totalPrice: number;
 };
 
+/**
+ * Displays the payment status of a reservation and provides
+ * access to the simulated payment process for unpaid reservations.
+ *
+ * Shared between the checkout page and the customer account area.
+ *
+ * @param props - The payment card configuration.
+ * @param props.reservationId - The unique identifier of the reservation.
+ * @param props.paymentStatus - The current payment status.
+ * @param props.totalPrice - The total reservation price in euros.
+ */
 export default function PaymentCard({
     reservationId,
     paymentStatus,
@@ -22,6 +33,7 @@ export default function PaymentCard({
 }: PaymentCardProps) {
     const [isOpen, setIsOpen] = useState(false);
 
+    // Only offer the payment action for unpaid reservations.
     if (paymentStatus === "PAID") {
         return (
             <div>

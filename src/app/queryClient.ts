@@ -6,4 +6,8 @@
 
 import { QueryClient } from "@tanstack/react-query";
 
+/**
+ * Provides the shared TanStack Query client for the application.
+ *
+ */
 export const queryClient = new QueryClient();

@@ -7,6 +7,13 @@
 import BookingSearch from "../../../home/components/BookingSearch/BookingSearch";
 import styles from "./ReservationStart.module.css";
 
+/**
+ * Displays the starting point of the reservation process
+ * when no camping spot has been loaded.
+ *
+ * Reuses the booking search component to collect stay criteria
+ * before navigating to the camping spot overview.
+ */
 export default function ReservationStartPage(){
     return (
         <section className={styles.page}>

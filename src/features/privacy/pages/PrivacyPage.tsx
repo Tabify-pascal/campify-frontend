@@ -9,6 +9,11 @@ import { Link } from "react-router-dom";
 
 import styles from "./PrivacyPage.module.css";
 
+/**
+ * Displays the public privacy statement.
+ *
+ * Provides navigation to the contact page for privacy-related enquiries.
+ */
 export default function PrivacyPage() {
     return (
         <>

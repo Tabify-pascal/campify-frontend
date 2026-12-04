@@ -27,6 +27,12 @@ import {
 
 import styles from "./ReservationPage.module.css";
 
+/**
+ * Displays the reservation form for a selected camping spot.
+ * 
+ * Redirects to checkout after successful reservation creation.
+ * Displays the reservation starting component when no spot is loaded.
+ */
 export default function ReservationPage() {
     const [searchParams] = useSearchParams();
     const navigate = useNavigate();
@@ -95,6 +101,11 @@ export default function ReservationPage() {
         );
     }, [customer, setValue]);
 
+    /**
+     * Creates a reservation for the selected camping spot.
+     *
+     * @param data - The validated reservation form data.
+     */
     function onSubmit(
         data: ReservationFormData
     ) {
@@ -117,6 +128,7 @@ export default function ReservationPage() {
         );
     }
 
+    // Display the booking search when no camping spot has been loaded.
     if (!spot) {
         return <ReservationStart />;
     }
@@ -187,6 +199,7 @@ export default function ReservationPage() {
                     htmlFor="email"
                     error={errors.email?.message}
                 >
+                    {/* Keep the authenticated customer's email address read-only. */}
                     <input
                         id="email"
                         type="email"

@@ -15,7 +15,15 @@ import MessageCard from "../../../components/ui/MessageCard/MessageCard";
 import styles from "./SpotsPage.module.css";
 import LoadingState from "../../../components/ui/LoadingState/LoadingState";
 
-
+/**
+ * Displays a  overview of camping spots.
+ *
+ * Retrieves search criteria from URL parameters, displays
+ * a search summary and preserves the criteria when navigating
+ * to individual camping spot details.
+ *
+ * Handles loading and retrieval errors.
+ */
 export default function SpotsPage() {
   const [searchParams] = useSearchParams();
   const arrivalDate = searchParams.get("arrivalDate");

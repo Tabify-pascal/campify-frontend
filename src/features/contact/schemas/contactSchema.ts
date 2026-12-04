@@ -6,6 +6,9 @@
 
 import { z } from "zod";
 
+/**
+ * Defines the validation rules for contact messages.
+ */
 export const contactSchema = z.object({
     campingId: z
         .string()
@@ -28,5 +31,8 @@ export const contactSchema = z.object({
         .min(1, "Bericht is verplicht"),
 });
 
+/**
+ * Represents the contact form data from the validation schema.
+ */
 export type ContactFormData =
     z.infer<typeof contactSchema>;

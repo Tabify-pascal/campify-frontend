@@ -21,11 +21,18 @@ type Props = {
     onClose: () => void;
 };
 
+/**
+ * Defines the payment methods available in the simulated checkout.
+ */
 type PaymentMethod =
     | "IDEAL"
     | "VISA"
     | "MASTERCARD";
 
+/**
+ * Defines the interface states of the simulated payment process,
+ * from payment method selection to successful completion.
+ */
 type PaymentStep =
     | "METHOD"
     | "IDEAL"
@@ -33,6 +40,10 @@ type PaymentStep =
     | "PROCESSING"
     | "SUCCESS";
 
+/**
+ * Defines the selectable banks and their display assets
+ * for the simulated iDEAL payment interface.
+ */
 const banks = [
     {
         id: "ing",
@@ -56,6 +67,22 @@ const banks = [
     },
 ];
 
+/**
+ * Provides a multi-step simulated payment interface supporting
+ * iDEAL, Visa and Mastercard.
+ *
+ * Manages payment method selection, simulated processing,
+ * reservation payment status updates and completion feedback.
+ *
+ * Does not communicate with an external payment provider
+ * or transmit the entered credit card details.
+ *
+ * @param props - The payment modal configuration.
+ * @param props.isOpen - Whether the modal is visible.
+ * @param props.reservationId - The reservation associated with the payment.
+ * @param props.totalPrice - The total amount to display in euros.
+ * @param props.onClose - Callback invoked when the modal is closed.
+ */
 export default function PaymentModal({
     isOpen,
     reservationId,
@@ -86,6 +113,11 @@ export default function PaymentModal({
             currency: "EUR",
         }).format(totalPrice);
 
+    /**
+     * Selects a payment method.
+     *
+     * @param method - The selected simulated payment method.
+     */
     function chooseMethod(
         method: PaymentMethod
     ) {
@@ -99,6 +131,11 @@ export default function PaymentModal({
         setStep("CARD");
     }
 
+    /**
+     * Simulates payment processing with a timer.
+     *
+     * Displays the success step only after the API request succeeds.
+     */
     function handlePayment() {
         setStep("PROCESSING");
 
@@ -117,6 +154,9 @@ export default function PaymentModal({
         }, 1800);
     }
 
+    /**
+     * Closes the payment modal.
+     */
     function handleClose() {
         if (isProcessing) {
             return;
@@ -296,6 +336,7 @@ export default function PaymentModal({
                 </>
             )}
 
+            // Visa and Mastercard share the same simulated card payment interface.
             {step === "CARD" && (
                 <>
                     <button

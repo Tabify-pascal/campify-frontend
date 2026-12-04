@@ -7,6 +7,9 @@
 import Button from "../../../../components/ui/Button/Button";
 import styles from "./Hero.module.css";
 
+/**
+ * Displays the homepage introduction.
+ */
 export default function Hero() {
     return (
         <section className={styles.hero}>

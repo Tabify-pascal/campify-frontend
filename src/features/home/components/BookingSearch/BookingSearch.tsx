@@ -15,6 +15,13 @@ import {
 } from "../../schemas/bookingSearchSchema";
 import styles from "./BookingSearch.module.css";
 
+/**
+ * Displays a booking search form for selecting arrival and
+ * departure dates and the number of guests.
+ *
+ * Validates the search criteria and navigates to the camping
+ * spot overview with the selected filters as URL parameters.
+ */
 export default function BookingSearch() {
   const navigate = useNavigate();
 
@@ -31,6 +38,7 @@ export default function BookingSearch() {
     },
   });
 
+  // Use separate schema input and output types to support numeric coercion.
   function onSubmit(data: BookingSearchFormData) {
     const searchParams = new URLSearchParams({
       arrivalDate: data.arrivalDate,

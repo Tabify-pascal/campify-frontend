@@ -10,10 +10,15 @@ import { useNewsItem } from "../queries/useNewsItem";
 import { formatDate } from "../../../utils/formatDate";
 import { getImageUrl } from "../../../utils/getImageUrl";
 
-import styles from "./NewsDetailPage.module.css";
 import MessageCard from "../../../components/ui/MessageCard/MessageCard";
 import LoadingState from "../../../components/ui/LoadingState/LoadingState";
+import styles from "./NewsDetailPage.module.css";
 
+/**
+ * Displays the full content of a specific news article.
+ *
+ * Handles loading, retrieval errors and missing news items.
+ */
 export default function NewsDetailPage(){
     const { newsId } = useParams();
     const { data: newsItem, isLoading, error } = useNewsItem(newsId);

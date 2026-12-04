@@ -9,6 +9,12 @@ import { createContactMessage } from "../api/contactApi";
 import { queryKeys } from "../../../app/queryKeys";
 import { queryClient } from "../../../app/queryClient";
 
+/**
+ * Provides a mutation for submitting a contact message.
+ *
+ * @returns The mutation result containing submission actions,
+ * request status and error information.
+ */
 export function useCreateContactMessage(){
     return useMutation({
         mutationFn: createContactMessage,

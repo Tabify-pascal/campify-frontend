@@ -10,7 +10,13 @@ type Props = {
     unavailableDates: string[];
 };
 
-
+/**
+ * Displays unavailable dates for a requested period
+ * or an availability message when no unavailable dates are present.
+ *
+ * @param props - The availability list configuration.
+ * @param props.unavailableDates - The dates marked as unavailable.
+ */
 export default function AvailabilityList({ unavailableDates }: Props) {
   if (unavailableDates.length === 0) {
     return (
