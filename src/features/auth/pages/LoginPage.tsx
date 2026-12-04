@@ -24,12 +24,22 @@ import {
 
 import styles from "./LoginPage.module.css";
 
+/**
+ * Represents the original route stored when a visitor
+ * is redirected to the login page.
+ */
 type LocationState = {
     from?: {
         pathname?: string;
     };
 };
 
+/**
+ * Displays the login page.
+ *
+ * Redirects authenticated users to the originally requested
+ * route or the appropriate role-based landing page.
+ */
 export default function LoginPage() {
     const navigate = useNavigate();
     const location = useLocation();
@@ -49,12 +59,18 @@ export default function LoginPage() {
         },
     });
 
+    /**
+     * Submits the login credentials.
+     *
+     * @param data - The validated login credentials.
+     */
     function onSubmit(data: LoginFormData) {
         loginMutation.mutate(data, {
             onSuccess: (response) => {
                 const state =
                     location.state as LocationState | null;
 
+                // Restore the originally requested route when login was required for access.
                 if (state?.from?.pathname) {
                     navigate(state.from.pathname, {
                         replace: true,
@@ -62,6 +78,7 @@ export default function LoginPage() {
                     return;
                 }
 
+                // Use a role-based landing page
                 navigate(
                     canAccessAdmin(response.user.role)
                         ? "/admin"
@@ -78,6 +95,7 @@ export default function LoginPage() {
         return <LoadingState message="Account controleren..." />;
     }
 
+    // Redirect already authenticated users
     if (data?.user && !loginMutation.isPending && !loginMutation.isSuccess) {
         return (
             <Navigate

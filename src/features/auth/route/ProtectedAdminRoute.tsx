@@ -10,6 +10,13 @@ import LoadingState from "../../../components/ui/LoadingState/LoadingState";
 import { useCurrentUser } from "../queries/useCurrentUser";
 import { canAccessAdmin } from "../utils/roles";
 
+/**
+ * Restricts access to the management area to authenticated
+ * administrators and managers.
+ *
+ * Redirects unauthenticated visitors to the login page and
+ * users without management access to the public home page.
+ */
 export default function ProtectedAdminRoute() {
     const location = useLocation();
 

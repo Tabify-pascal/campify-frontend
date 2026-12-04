@@ -6,6 +6,9 @@
 
 import { z } from "zod";
 
+/**
+ * Defines the validation rules for login credentials.
+ */
 export const loginSchema = z.object({
     email: z
         .string()

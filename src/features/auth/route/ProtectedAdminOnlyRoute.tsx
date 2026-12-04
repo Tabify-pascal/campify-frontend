@@ -9,6 +9,12 @@ import { Navigate, Outlet } from "react-router-dom";
 import LoadingState from "../../../components/ui/LoadingState/LoadingState";
 import { useCurrentUser } from "../queries/useCurrentUser";
 
+/**
+ * Restricts access to selected management routes to administrators.
+ *
+ * Redirects unauthenticated visitors to the login page and
+ * authenticated non-administrators to the management dashboard.
+ */
 export default function ProtectedAdminOnlyRoute() {
     const {
         data,

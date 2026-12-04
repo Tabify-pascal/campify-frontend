@@ -12,15 +12,28 @@ import MessageCard from "../../../components/ui/MessageCard/MessageCard";
 
 import { useResendVerification } from "../mutations/useResendVerification";
 
+/**
+ * Displays a form for requesting a new email verification link.
+ *
+ * Handles submission, request status and feedback without
+ * explicitly confirming whether the submitted email address
+ * belongs to an existing account.
+ */
 export default function ResendVerificationForm() {
     const [email, setEmail] = useState("");
     const resendMutation = useResendVerification();
 
+    /**
+     * Submits a verification resend request for the entered email address.
+     *
+     * @param event - The form submission event.
+     */
     function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
 
         const normalizedEmail = email.trim();
 
+        // Prevent empty requests and repeated submissions while a request is pending.
         if (!normalizedEmail || resendMutation.isPending) {
             return;
         }

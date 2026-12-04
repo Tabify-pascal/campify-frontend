@@ -15,6 +15,15 @@ type Props = {
     camping: Camping;
 };
 
+/**
+ * Displays a camping summary card with its logo, name,
+ * description and a link to the camping detail page.
+ *
+ * Provides fallback content when the logo or description is missing.
+ *
+ * @param props - The camping card configuration.
+ * @param props.camping - The camping to display.
+ */
 export default function CampingCard({
     camping,
 }: Props) {

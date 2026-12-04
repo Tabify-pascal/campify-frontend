@@ -6,6 +6,9 @@
 
 import { z } from "zod";
 
+/**
+ * Defines the validation rules for account registration.
+ */
 export const registerSchema = z.object({
     firstName: z
         .string()

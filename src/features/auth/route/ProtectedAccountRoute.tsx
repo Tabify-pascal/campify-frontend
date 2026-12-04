@@ -9,6 +9,12 @@ import { Navigate, Outlet, useLocation } from "react-router-dom";
 import LoadingState from "../../../components/ui/LoadingState/LoadingState";
 import { useCurrentUser } from "../queries/useCurrentUser";
 
+/**
+ * Restricts access to customer account routes to authenticated customers.
+ *
+ * Redirects unauthenticated visitors to the login page and
+ * management users to the management dashboard.
+ */
 export default function ProtectedAccountRoute() {
     const location = useLocation();
 
