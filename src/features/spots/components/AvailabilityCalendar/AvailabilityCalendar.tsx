@@ -22,7 +22,24 @@ type Props = {
 
 const weekdays = ["Ma", "Di", "Wo", "Do", "Vr", "Za", "Zo"];
 
-
+/**
+ * Displays an interactive monthly availability calendar
+ * for a camping spot.
+ *
+ * Highlights unavailable dates, past dates and the selected stay period.
+ * Delegates date selection and month navigation to the parent component.
+ *
+ * @param props - The calendar configuration.
+ * @param props.year - The year to display.
+ * @param props.month - The month to display, from 1 to 12.
+ * @param props.unavailableDates - Dates marked as unavailable.
+ * @param props.arrivalDate - The selected arrival date, if any.
+ * @param props.departureDate - The selected departure date, if any.
+ * @param props.onSelectDate - Callback invoked when a date is selected.
+ * @param props.onPreviousMonth - Callback for navigating to the previous month.
+ * @param props.onNextMonth - Callback for navigating to the next month.
+ * @param props.isPreviousMonthDisabled - Whether backward navigation is disabled.
+ */
 export default function AvailabilityCalendar({
     year, month, unavailableDates, onPreviousMonth, onNextMonth, isPreviousMonthDisabled, arrivalDate, departureDate, onSelectDate
 }: Props) {
@@ -35,6 +52,7 @@ export default function AvailabilityCalendar({
     const days = Array.from({ length: daysInMonth}, (_, index) => index +1);
     const emptyDays = Array.from({ length: startOffset});
 
+    // Use a memoized set for efficient availability lookups
     const unavailableSet = useMemo(
         () => new Set(unavailableDates),
         [unavailableDates]
@@ -85,6 +103,7 @@ export default function AvailabilityCalendar({
                         const isArrival = date === arrivalDate;
                         const isDeparture = date === departureDate;
 
+                        // Highlight dates strictly between the selected arrival and departure dates.
                         const isInRange = 
                             arrivalDate !== null &&
                             departureDate !== null &&

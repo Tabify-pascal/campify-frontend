@@ -16,6 +16,16 @@ type Props = {
     searchParams?: URLSearchParams;
 };
 
+/**
+ * Displays a camping spot summary.
+ *
+ * Preserves optional booking search criteria when navigating
+ * to the camping spot details.
+ *
+ * @param props - The camping spot card configuration.
+ * @param props.spot - The camping spot to display.
+ * @param props.searchParams - Optional search parameters to preserve.
+ */
 export default function SpotCard({
     spot,
     searchParams,

@@ -18,17 +18,28 @@ import styles from "./SpotDetailPage.module.css";
 import { useState } from "react";
 import LoadingState from "../../../components/ui/LoadingState/LoadingState";
 
+/**
+ * Displays detailed information about a camping spot.
+ *
+ * Manages calendar navigation and stay date selection,
+ * initializes dates from booking search parameters and
+ * provides navigation to the reservation form.
+ *
+ * Handles loading and retrieval errors for camping spot details.
+ */
 export default function SpotDetailPage() {
     const [searchParams] = useSearchParams();
     const { spotId } = useParams();
     const { data: spot, isLoading, error } = useSpot(spotId);
 
+    // Restore stay dates supplied by the preceding booking search.
     const initialArrivalDate = searchParams.get("arrivalDate");
     const initialDepartureDate = searchParams.get("departureDate");
 
     const [arrivalDate, setArrivalDate] = useState<string | null>(initialArrivalDate);
     const [departureDate, setDepartureDate] = useState<string | null>(initialDepartureDate);
 
+    // Initially display the requested arrival month or the current month
     const [currentMonth, setCurrentMonth] = useState(() => {
         if (initialArrivalDate) {
             const date = new Date(initialArrivalDate);
@@ -47,15 +58,25 @@ export default function SpotDetailPage() {
         };
     });
 
-
-
+    /**
+     * Updates the selected stay period based on a calendar date selection.
+     *
+     * Starts a new selection when no arrival date exists, a complete
+     * period has already been selected or the selected date precedes
+     * the current arrival date.
+     *
+     * Restarts the selection when the proposed period contains
+     * an unavailable date in the currently loaded availability data.
+     *
+     * @param date - The selected date in YYYY-MM-DD format.
+     */
     function selectDate(date: string) {
         if (!arrivalDate || departureDate || date < arrivalDate) {
             setArrivalDate(date);
             setDepartureDate(null);
             return;
         }
-
+         // Reject ranges containing unavailable dates in the loaded calendar data.
         if (
             availability &&
             rangeContainsUnavailableDate(
@@ -97,6 +118,9 @@ export default function SpotDetailPage() {
         );
     }
 
+    /**
+     * Navigates to the previous calendar month.
+     */
     function previousMonth() {
         setCurrentMonth((current) => {
             if (current.month === 1) {
@@ -113,6 +137,9 @@ export default function SpotDetailPage() {
         });
     }
 
+    /**
+     * Navigates to the next calendar month.
+     */
     function nextMonth() {
         setCurrentMonth((current) => {
             if (current.month === 12) {
@@ -129,6 +156,15 @@ export default function SpotDetailPage() {
         });
     }
 
+    /**
+     * Determines whether the specified month is the current calendar month.
+     *
+     * Used to disable backward navigation when displaying the current month.
+     *
+     * @param year - The calendar year to compare.
+     * @param month - The calendar month to compare, from 1 to 12.
+     * @returns Whether the specified year and month match the current date.
+     */
     function isCurrentMonth(year: number, month: number) {
         const today = new Date();
 
@@ -224,6 +260,7 @@ export default function SpotDetailPage() {
                     />
                 )}
 
+                {/* Only offer reservation navigation once both stay dates are selected. */}
                 {arrivalDate && departureDate ? (
                     <Button
                         to={`/reserveren?spotId=${spot.id}&arrivalDate=${arrivalDate}&departureDate=${departureDate}`}
