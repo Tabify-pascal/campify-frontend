@@ -22,6 +22,12 @@ import {
 
 import styles from "./RegisterPage.module.css";
 
+/**
+ * Displays the account registration page with personal details,
+ * credential validation and registration feedback.
+ *
+ * Redirects users to the login page after successful registration.
+ */
 export default function RegisterPage() {
     const navigate = useNavigate();
     const registerMutation = useRegister();
@@ -40,6 +46,11 @@ export default function RegisterPage() {
         },
     });
 
+    /**
+     * Submits the registration data.
+     *
+     * @param data - The validated registration data.
+     */
     function onSubmit(data: RegisterFormData) {
         registerMutation.mutate(data, {
             onSuccess: () => {

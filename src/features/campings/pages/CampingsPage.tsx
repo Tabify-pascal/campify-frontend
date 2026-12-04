@@ -13,6 +13,12 @@ import { useCampings } from "../queries/useCampings";
 
 import styles from "./CampingsPage.module.css";
 
+/**
+ * Displays a public overview of campings with navigation
+ * to their individual detail pages.
+ *
+ * Handles loading, retrieval errors and empty states.
+ */
 export default function CampingsPage() {
     const {
         data: campings = [],

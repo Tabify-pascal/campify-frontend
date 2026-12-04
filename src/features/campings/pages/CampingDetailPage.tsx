@@ -16,6 +16,12 @@ import { useSpots } from "../../spots/queries/useSpots";
 
 import styles from "./CampingDetailPage.module.css";
 
+/**
+ * Displays the details of a specific camping and its associated
+ * camping spots.
+ *
+ * Handles loading, retrieval errors and empty camping spot lists.
+ */
 export default function CampingDetailPage() {
     const { campingId } = useParams();
 
@@ -25,6 +31,7 @@ export default function CampingDetailPage() {
         error: campingError,
     } = useCamping(campingId);
 
+    // Restrict the camping spot query to the selected camping.
     const {
         data: spots = [],
         isLoading: areSpotsLoading,
@@ -33,6 +40,7 @@ export default function CampingDetailPage() {
         campingId,
     });
 
+    // Wait for both the camping details and its associated camping spots.
     if (isCampingLoading || areSpotsLoading) {
         return <LoadingState message="Camping laden..." />;
     }

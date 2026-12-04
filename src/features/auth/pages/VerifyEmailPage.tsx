@@ -15,17 +15,26 @@ import { useVerifyEmail } from "../mutations/useVerifyEmail";
 
 import styles from "./VerifyEmailPage.module.css";
 
+/**
+ * Displays the email verification page and retrieves the
+ * verification token.
+ *
+ * Allows users to request a new verification link after failure.
+ */
 export default function VerifyEmailPage() {
     const [searchParams] = useSearchParams();
     const token = searchParams.get("token");
 
     const verifyMutation = useVerifyEmail();
 
+    /**
+     * Submits the verification token after explicit user confirmation.
+     */
     function handleVerify() {
+        // Prevent verification without a token or while a request is already pending.
         if (!token || verifyMutation.isPending) {
             return;
         }
-
         verifyMutation.mutate(token);
     }
 
