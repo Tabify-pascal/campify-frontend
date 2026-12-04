@@ -24,6 +24,16 @@ import AdminDetailSection from "../../components/AdminDetailSection/AdminDetailS
 import AdminStatusForm from "../../components/AdminStatusForm/AdminStatusForm";
 import LoadingState from "../../../../components/ui/LoadingState/LoadingState";
 
+/**
+ * Displays the details of a reservation, including guest information,
+ * booking source, stay details and payment information.
+ *
+ * Provides options for updating the reservation status,
+ * printing reservation details and deleting the reservation.
+ *
+ * Handles loading, retrieval errors, status update feedback
+ * and deletion confirmation.
+ */
 export default function AdminReservationDetailPage() {
     const { reservationId } = useParams();
     const navigate = useNavigate();
@@ -56,6 +66,11 @@ export default function AdminReservationDetailPage() {
 
     const currentReservationId = reservationId;
 
+    /**
+     * Submits a status update for the current reservation.
+     *
+     * @param data - The submitted reservation status data.
+     */
     function handleStatusSubmit(
         data: ReservationStatusFormData,
     ) {
@@ -65,10 +80,15 @@ export default function AdminReservationDetailPage() {
         });
     }
 
+    /**
+     * Deletes the current reservation and redirects to the
+     * reservation overview after successful deletion.
+     */
     function handleDelete() {
         deleteReservationMutation.mutate(currentReservationId, {
             onSuccess: () => {
                 navigate("/admin/reservations", {
+                    // Replace the current history entry to avoid returning to the deleted reservation.
                     replace: true,
                 });
             },
@@ -76,6 +96,7 @@ export default function AdminReservationDetailPage() {
     }
 
     return (
+        // Mark the reservation container for print-specific styling.
         <div className={styles.page} data-print-reservation>
             <div className={styles.pageActions}>
                 <Link
@@ -132,6 +153,7 @@ export default function AdminReservationDetailPage() {
                                     : "Campify",
                         },
 
+                        // Display the external reservation identifier only when available.
                         ...(reservation.externalReservationId
                             ? [
                                 {

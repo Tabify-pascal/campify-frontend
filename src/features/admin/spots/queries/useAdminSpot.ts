@@ -9,6 +9,11 @@ import { useQuery } from "@tanstack/react-query";
 import { getAdminSpot } from "../api/adminSpotApi";
 import { queryKeys } from "../../../../app/queryKeys";
 
+/**
+ * Fetches and caches a camping spot for the management area.
+ *
+ * @returns The query result containing the camping details.
+ */
 export function useAdminSpot(
     spotId: string | undefined
 ) {
@@ -23,6 +28,7 @@ export function useAdminSpot(
 
             return getAdminSpot(spotId);
         },
+        // Prevent automatic requests until a camping spot identifier is available.
         enabled: !!spotId,
     });
 }

@@ -18,6 +18,11 @@ import { getImageUrl } from "../../../../utils/getImageUrl";
 import LoadingState from "../../../../components/ui/LoadingState/LoadingState";
 import { useAdminCampings } from "../../campings/queries/useAdminCampings";
 
+/**
+ * Displays the management page for editing an existing camping spot.
+ *
+ * Handles loading, camping spot retrieval errors and update feedback.
+ */
 export default function AdminSpotEditPage() {
     const { spotId } = useParams();
     const navigate = useNavigate();
@@ -35,6 +40,7 @@ export default function AdminSpotEditPage() {
         isLoading: isCampingsLoading,
     } = useAdminCampings();
 
+    // Wait for both the camping spot details and the available campings.
     if (isLoading || isCampingsLoading) {
         return <LoadingState />;
     }
@@ -50,7 +56,11 @@ export default function AdminSpotEditPage() {
         );
     }
 
-
+    /**
+     * Submits the updated camping spot data.
+     *
+     * @param data - The validated camping spot form data.
+     */
     function handleSubmit(data: SpotFormData) {
         updateSpotMutation.mutate(
             {

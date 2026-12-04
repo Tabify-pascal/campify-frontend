@@ -22,6 +22,17 @@ type Props = {
   errors: FieldErrors<SpotFormInput>;
 };
 
+/**
+ * Provides a collection of form fields for adding,
+ * editing and removing optional camping spot features.
+ *
+ * Integrates with the parent form through React Hook Form.
+ *
+ * @param props - The feature field configuration.
+ * @param props.control - The parent form control instance.
+ * @param props.register - The parent form field registration function.
+ * @param props.errors - The validation errors of the parent form.
+ */
 export default function FeatureFields({
   control,
   register,

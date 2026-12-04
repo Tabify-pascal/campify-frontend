@@ -9,6 +9,13 @@ import { deleteSpot } from "../api/adminSpotApi";
 import type { Spot } from "../../../spots/types/Spot";
 import { queryKeys } from "../../../../app/queryKeys";
 
+/**
+ * Provides a mutation for deleting a camping spot and synchronizes
+ * the affected query caches after successful deletion.
+ *
+ * @returns The mutation result containing deletion actions,
+ * request status and error information.
+ */
 export function useDeleteSpot() {
     const queryClient = useQueryClient();
 
@@ -16,12 +23,14 @@ export function useDeleteSpot() {
         mutationFn: deleteSpot,
         onSuccess: async (_, deletedSpotId) => {
 
+            // Remove the deleted camping spot from the cached management list
             queryClient.setQueriesData<Spot[]>(
                 { queryKey: queryKeys.admin.spots.all },
                 (currentSpots) =>
                     currentSpots?.filter((spot) => spot.id !== deletedSpotId) ?? []
             );
 
+            // Invalidate camping spot queries.
             await Promise.all([
                 queryClient.invalidateQueries({
                     queryKey: queryKeys.admin.spots.all,

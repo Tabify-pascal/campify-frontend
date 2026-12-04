@@ -15,6 +15,11 @@ import type { SpotFormData } from "../schemas/spotSchema";
 import { useAdminCampings } from "../../campings/queries/useAdminCampings";
 import LoadingState from "../../../../components/ui/LoadingState/LoadingState";
 
+/**
+ * Displays the management page for creating a new camping spot.
+ *
+ * Requires an image to be selected before submitting a creation request.
+ */
 export default function AdminSpotCreatePage() {
     const navigate = useNavigate();
     const createSpotMutation = useCreateSpot();
@@ -23,7 +28,13 @@ export default function AdminSpotCreatePage() {
         isLoading: isCampingsLoading,
     } = useAdminCampings();
 
+    /**
+     * Submits the new camping spot data.
+     *
+     * @param data - The validated camping spot form data.
+     */
     function handleSubmit(data: SpotFormData) {
+        // Prevent creation without an image
          if (!data.image?.[0]) {
             return;
         }
@@ -34,6 +45,7 @@ export default function AdminSpotCreatePage() {
         });
     }
 
+    // Wait for the available campings before displaying the creation form.
     if (isCampingsLoading) {
         return <LoadingState />;
     }

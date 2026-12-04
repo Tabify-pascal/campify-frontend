@@ -32,6 +32,11 @@ const columns = [
     {key: "actions", label: "Acties"},
 ];
 
+/**
+ * Displays a management overview of camping spots.
+ *
+ * Handles loading, retrieval errors and deletion confirmation.
+ */
 export default function AdminSpotsPage() {
     const { data: spots = [], isLoading, error } = useAdminSpots();
     const {
@@ -47,6 +52,9 @@ export default function AdminSpotsPage() {
     const [spotToDelete, setSpotToDelete ] = useState<Spot | null>(null);
     const deleteSpot = useDeleteSpot();
 
+        /**
+         * Deletes the selected camping spot.
+         */
         function handleConfirmDelete() {
         if (!spotToDelete) {
             return;

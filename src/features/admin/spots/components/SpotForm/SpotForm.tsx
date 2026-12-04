@@ -34,6 +34,19 @@ type Props = {
     campings: Camping[];
 };
 
+/**
+ * Provides a form for creating and editing camping spots.
+ *
+ * @param props - The camping spot form configuration.
+ * @param props.defaultValues - Optional initial form values.
+ * @param props.currentImageUrl - The optional URL of the existing image.
+ * @param props.onSubmit - Callback receiving the validated form data.
+ * @param props.isSubmitting - Whether a save request is in progress.
+ * @param props.submitLabel - The optional submit button label.
+ * @param props.requireImage - Controls whether the existing image
+ * retention hint is displayed.
+ * @param props.campings - The available campings for selection.
+ */
 export default function SpotForm({
     defaultValues,
     onSubmit,

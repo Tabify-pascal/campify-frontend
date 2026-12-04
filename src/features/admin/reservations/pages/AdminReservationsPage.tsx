@@ -36,9 +36,26 @@ const columns = [
     { key: "actions", label: "Acties" },
 ];
 
+/**
+ * Extends the reservation statuses with an option
+ * for displaying reservations of any status.
+ */
 type StatusFilter = ReservationStatus | "ALL";
+
+/**
+ * Defines the supported booking source filters,
+ * including an option for displaying all sources.
+ */
 type SourceFilter = "CAMPIFY" | "BLOOKERS" | "ALL";
 
+/**
+ * Displays a overview of reservations from Campify and Blookers.
+ *
+ * Supports filtering by reservation status and booking source,
+ * viewing reservation details and deleting reservations.
+ *
+ * Handles loading, retrieval errors and deletion confirmation.
+ */
 export default function AdminReservationsPage() {
     const {
         data: reservations = [],
@@ -57,14 +74,17 @@ export default function AdminReservationsPage() {
 
     const deleteReservation = useDeleteReservation();
 
+    // Normalize the search term for case-insensitive matching.
     const searchTerm = search.trim().toLowerCase();
 
+    // Apply search, status and source filters before paginating the results.
     const filteredReservations = reservations.filter(
         (reservation) => {
             const fullName =
                 `${reservation.firstName} ${reservation.lastName}`
                     .toLowerCase();
 
+            // Support searches by guest name and reservation IDs.
             const matchesSearch =
                 !searchTerm ||
                 fullName.includes(searchTerm) ||
@@ -89,6 +109,7 @@ export default function AdminReservationsPage() {
                 sourceFilter === "ALL" ||
                 reservation.source === sourceFilter;
 
+            // Include only reservations that satisfy all filters.
             return (
                 matchesSearch &&
                 matchesStatus &&
@@ -107,6 +128,10 @@ export default function AdminReservationsPage() {
         itemsPerPage: 5,
     });
 
+    /**
+     * Deletes the selected reservation and closes the
+     * confirmation modal after successful deletion.
+     */
     function handleConfirmDelete() {
         if (!reservationToDelete) {
             return;
@@ -122,16 +147,33 @@ export default function AdminReservationsPage() {
         );
     }
 
+    /**
+     * Updates the search term and resets pagination to the first page.
+     *
+     * @param value - The new search term.
+     */
     function handleSearchChange(value: string) {
         setSearch(value);
         goToPage(1);
     }
 
+    /**
+     * Updates the reservation status filter and resets pagination
+     * to the first page.
+     *
+     * @param value - The selected status filter.
+     */
     function handleStatusChange(value: StatusFilter) {
         setStatusFilter(value);
         goToPage(1);
     }
 
+    /**
+     * Updates the booking source filter and resets pagination
+     * to the first page.
+     *
+     * @param value - The selected booking source filter.
+     */
     function handleSourceChange(value: SourceFilter) {
         setSourceFilter(value);
         goToPage(1);
