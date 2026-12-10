@@ -9,8 +9,8 @@ import type { ReservationStatus } from "./ReservationStatus";
 
 /**
  * Represents a reservation returned by the API, including
- * customer details, stay information, optional notes,
- * reservation status, payment status and total price.
+ * customer details, address information, stay information,
+ * optional notes, reservation status, payment status and total price.
  *
  * Provides the base reservation model for related reservation types.
  */
@@ -20,6 +20,12 @@ export type Reservation = {
     lastName: string;
     email: string;
     phone: string;
+
+    street: string | null;
+    houseNumber: string | null;
+    postalCode: string | null;
+    city: string | null;
+
     guests: number;
     arrivalDate: string;
     departureDate: string;

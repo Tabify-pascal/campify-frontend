@@ -26,7 +26,7 @@ import LoadingState from "../../../../components/ui/LoadingState/LoadingState";
 
 /**
  * Displays the details of a reservation, including guest information,
- * booking source, stay details and payment information.
+ * address details, booking source, stay details and payment information.
  *
  * Provides options for updating the reservation status,
  * printing reservation details and deleting the reservation.
@@ -65,6 +65,29 @@ export default function AdminReservationDetailPage() {
     }
 
     const currentReservationId = reservationId;
+
+    // Combine available address fields while supporting legacy
+    // reservations and external bookings without address information.
+    const addressLine = [
+        reservation.street,
+        reservation.houseNumber,
+    ]
+        .filter(Boolean)
+        .join(" ");
+
+    const cityLine = [
+        reservation.postalCode,
+        reservation.city,
+    ]
+        .filter(Boolean)
+        .join(" ");
+
+    const address = [
+        addressLine,
+        cityLine,
+    ]
+        .filter(Boolean)
+        .join("\n");
 
     /**
      * Submits a status update for the current reservation.
@@ -174,6 +197,12 @@ export default function AdminReservationDetailPage() {
                         {
                             label: "Telefoonnummer",
                             value: reservation.phone,
+                        },
+                        {
+                            label: "Adres",
+                            value: address || "Geen adresgegevens beschikbaar",
+                            preserveWhitespace: true,
+                            fullWidth: true,
                         },
                         {
                             label: "Aankomst",

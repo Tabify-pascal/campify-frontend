@@ -4,6 +4,7 @@
  * @since 2026-11-27
  */
 
+import { describe, it, expect } from "@jest/globals";
 import { reservationSchema } from "./reservationSchema";
 
 const validReservation = {
@@ -11,6 +12,10 @@ const validReservation = {
     lastName: "Doe",
     email: "john@example.com",
     phone: "0612345678",
+    street: "Bosweg",
+    houseNumber: "12A",
+    postalCode: "1234 AB",
+    city: "Den Bosch",
     guests: 2,
     arrivalDate: "2027-07-10",
     departureDate: "2027-07-15",
@@ -33,6 +38,14 @@ describe("reservationSchema", () => {
         ["guests", 9],
         ["arrivalDate", ""],
         ["departureDate", ""],
+        ["street", ""],
+        ["street", "   "],
+        ["houseNumber", ""],
+        ["houseNumber", "   "],
+        ["postalCode", ""],
+        ["postalCode", "   "],
+        ["city", ""],
+        ["city", "   "],
     ])("rejects an invalid %s value (%s)", (field, value) => {
         const result = reservationSchema.safeParse({
             ...validReservation,
@@ -40,6 +53,41 @@ describe("reservationSchema", () => {
         });
 
         expect(result.success).toBe(false);
+    });
+
+    it.each([
+        "street",
+        "houseNumber",
+        "postalCode",
+        "city",
+    ])("rejects a missing %s field", (field) => {
+        const result = reservationSchema.safeParse({
+            ...validReservation,
+            [field]: undefined,
+        });
+
+        expect(result.success).toBe(false);
+    });
+
+    it("trims whitespace from address fields", () => {
+        const result = reservationSchema.parse({
+            ...validReservation,
+            street: " Bosweg ",
+            houseNumber: " 12A ",
+            postalCode: " 1234 AB ",
+            city: " Den Bosch ",
+        });
+
+        expect(result).toEqual(validReservation);
+    });
+
+    it("accepts a house number with a suffix", () => {
+        const result = reservationSchema.parse({
+            ...validReservation,
+            houseNumber: "42B",
+        });
+
+        expect(result.houseNumber).toBe("42B");
     });
 
     it.each([1, 8])("accepts %i guests", (guests) => {

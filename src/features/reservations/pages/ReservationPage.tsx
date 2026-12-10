@@ -4,7 +4,7 @@
  * @since 2026-07-09
  */
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -52,11 +52,13 @@ export default function ReservationPage() {
     const createReservationMutation =
         useCreateReservation();
 
+    const prefilledCustomerId = useRef<string | null>(null);
+
     const {
         register,
         handleSubmit,
         setValue,
-        formState: { errors },
+        formState: { errors, dirtyFields },
     } = useForm<
         ReservationFormInput,
         unknown,
@@ -68,6 +70,10 @@ export default function ReservationPage() {
             lastName: "",
             email: "",
             phone: "",
+            street: "",
+            houseNumber: "",
+            postalCode: "",
+            city: "",
             guests: 2,
             arrivalDate,
             departureDate,
@@ -80,26 +86,43 @@ export default function ReservationPage() {
             ? auth.user
             : undefined;
 
+    // Populate customer details once without overwriting manually edited fields.
     useEffect(() => {
-        if (!customer) {
+        if (
+            !customer ||
+            prefilledCustomerId.current === customer.id
+        ) {
             return;
         }
 
-        setValue(
-            "firstName",
-            customer.firstName
-        );
+        prefilledCustomerId.current = customer.id;
 
-        setValue(
-            "lastName",
-            customer.lastName
-        );
+        if (!dirtyFields.firstName) {
+            setValue("firstName", customer.firstName);
+        }
 
-        setValue(
-            "email",
-            customer.email
-        );
-    }, [customer, setValue]);
+        if (!dirtyFields.lastName) {
+            setValue("lastName", customer.lastName);
+        }
+
+        setValue("email", customer.email);
+
+        if (!dirtyFields.street) {
+            setValue("street", customer.street ?? "");
+        }
+
+        if (!dirtyFields.houseNumber) {
+            setValue("houseNumber", customer.houseNumber ?? "");
+        }
+
+        if (!dirtyFields.postalCode) {
+            setValue("postalCode", customer.postalCode ?? "");
+        }
+
+        if (!dirtyFields.city) {
+            setValue("city", customer.city ?? "");
+        }
+    }, [customer, setValue, dirtyFields]);
 
     /**
      * Creates a reservation for the selected camping spot.
@@ -222,6 +245,58 @@ export default function ReservationPage() {
 
                 <FormRow>
                     <FormField
+                        label="Straat"
+                        htmlFor="street"
+                        error={errors.street?.message}
+                    >
+                        <input
+                            id="street"
+                            autoComplete="address-line1"
+                            {...register("street")}
+                        />
+                    </FormField>
+
+                    <FormField
+                        label="Huisnummer"
+                        htmlFor="houseNumber"
+                        error={errors.houseNumber?.message}
+                    >
+                        <input
+                            id="houseNumber"
+                            type="text"
+                            {...register("houseNumber")}
+                        />
+                    </FormField>
+                </FormRow>
+
+                <FormRow>
+                    <FormField
+                        label="Postcode"
+                        htmlFor="postalCode"
+                        error={errors.postalCode?.message}
+                    >
+                        <input
+                            id="postalCode"
+                            autoComplete="postal-code"
+                            {...register("postalCode")}
+                        />
+                    </FormField>
+
+                    <FormField
+                        label="Woonplaats"
+                        htmlFor="city"
+                        error={errors.city?.message}
+                    >
+                        <input
+                            id="city"
+                            autoComplete="address-level2"
+                            {...register("city")}
+                        />
+                    </FormField>
+                </FormRow>
+
+                <FormRow>
+                    <FormField
                         label="Aankomst"
                         htmlFor="arrivalDate"
                         error={
@@ -287,7 +362,7 @@ export default function ReservationPage() {
                                 >
                                     {guestCount}{" "}
                                     {guestCount ===
-                                    1
+                                        1
                                         ? "persoon"
                                         : "personen"}
                                 </option>
