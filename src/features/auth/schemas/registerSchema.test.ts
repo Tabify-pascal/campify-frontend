@@ -5,11 +5,16 @@
  */
 
 import { registerSchema } from "./registerSchema";
+import { describe, it, expect } from "@jest/globals";
 
 const validRegistration = {
     firstName: "John",
     lastName: "Doe",
     email: "john@example.com",
+    street: "Bosweg",
+    houseNumber: "12A",
+    postalCode: "1234 AB",
+    city: "Den Bosch",
     password: "Password123",
 };
 
@@ -29,10 +34,32 @@ describe("registerSchema", () => {
         ["email", "invalid-email"],
         ["password", ""],
         ["password", "1234567"],
+        ["street", ""],
+        ["street", "   "],
+        ["houseNumber", ""],
+        ["houseNumber", "   "],
+        ["postalCode", ""],
+        ["postalCode", "   "],
+        ["city", ""],
+        ["city", "   "],
     ])("rejects an invalid %s value (%s)", (field, value) => {
         const result = registerSchema.safeParse({
             ...validRegistration,
             [field]: value,
+        });
+
+        expect(result.success).toBe(false);
+    });
+
+    it.each([
+        "street",
+        "houseNumber",
+        "postalCode",
+        "city",
+    ])("rejects a missing %s field", (field) => {
+        const result = registerSchema.safeParse({
+            ...validRegistration,
+            [field]: undefined,
         });
 
         expect(result.success).toBe(false);
@@ -56,6 +83,27 @@ describe("registerSchema", () => {
         });
 
         expect(result).toEqual(validRegistration);
+    });
+
+    it("trims whitespace from address fields", () => {
+        const result = registerSchema.parse({
+            ...validRegistration,
+            street: " Bosweg ",
+            houseNumber: " 12A ",
+            postalCode: " 1234 AB ",
+            city: " Den Bosch ",
+        });
+
+        expect(result).toEqual(validRegistration);
+    });
+
+    it("accepts a house number with a suffix", () => {
+        const result = registerSchema.parse({
+            ...validRegistration,
+            houseNumber: "42B",
+        });
+
+        expect(result.houseNumber).toBe("42B");
     });
 
     it("preserves whitespace in passwords", () => {

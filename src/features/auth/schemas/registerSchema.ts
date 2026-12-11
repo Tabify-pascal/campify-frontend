@@ -7,7 +7,9 @@
 import { z } from "zod";
 
 /**
- * Defines the validation rules for account registration.
+ * Defines the validation rules for account registration,
+ * including required personal details, address information
+ * and login credentials.
  */
 export const registerSchema = z.object({
     firstName: z
@@ -24,6 +26,26 @@ export const registerSchema = z.object({
         .string()
         .trim()
         .email("Vul een geldig e-mailadres in"),
+
+    street: z
+        .string()
+        .trim()
+        .min(1, "Straat is verplicht"),
+
+    houseNumber: z
+        .string()
+        .trim()
+        .min(1, "Huisnummer is verplicht"),
+
+    postalCode: z
+        .string()
+        .trim()
+        .min(1, "Postcode is verplicht"),
+
+    city: z
+        .string()
+        .trim()
+        .min(1, "Woonplaats is verplicht"),
 
     password: z
         .string()

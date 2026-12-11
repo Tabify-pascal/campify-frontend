@@ -24,7 +24,7 @@ import styles from "./RegisterPage.module.css";
 
 /**
  * Displays the account registration page with personal details,
- * credential validation and registration feedback.
+ * address information, credential validation and registration feedback.
  *
  * Redirects users to the login page after successful registration.
  */
@@ -42,6 +42,10 @@ export default function RegisterPage() {
             firstName: "",
             lastName: "",
             email: "",
+            street: "",
+            houseNumber: "",
+            postalCode: "",
+            city: "",
             password: "",
         },
     });
@@ -124,6 +128,58 @@ export default function RegisterPage() {
                             {...register("email")}
                         />
                     </FormField>
+
+                    <FormRow>
+                        <FormField
+                            label="Straat"
+                            htmlFor="street"
+                            error={errors.street?.message}
+                        >
+                            <input
+                                id="street"
+                                autoComplete="address-line1"
+                                {...register("street")}
+                            />
+                        </FormField>
+
+                        <FormField
+                            label="Huisnummer"
+                            htmlFor="houseNumber"
+                            error={errors.houseNumber?.message}
+                        >
+                            <input
+                                id="houseNumber"
+                                type="text"
+                                {...register("houseNumber")}
+                            />
+                        </FormField>
+                    </FormRow>
+
+                    <FormRow>
+                        <FormField
+                            label="Postcode"
+                            htmlFor="postalCode"
+                            error={errors.postalCode?.message}
+                        >
+                            <input
+                                id="postalCode"
+                                autoComplete="postal-code"
+                                {...register("postalCode")}
+                            />
+                        </FormField>
+
+                        <FormField
+                            label="Woonplaats"
+                            htmlFor="city"
+                            error={errors.city?.message}
+                        >
+                            <input
+                                id="city"
+                                autoComplete="address-level2"
+                                {...register("city")}
+                            />
+                        </FormField>
+                    </FormRow>
 
                     <FormField
                         label="Wachtwoord"
