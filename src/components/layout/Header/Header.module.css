@@ -2,6 +2,7 @@
   max-width: 1180px;
   margin: 16px auto 20px auto;
   padding: 10px 12px 10px 22px;
+  box-sizing: border-box;
 
   display: flex;
   align-items: center;
@@ -37,13 +38,22 @@
     display: flex;
     align-items: center;
     gap: 0.75rem;
+    flex-wrap: wrap;
+    min-width: 0;
+}
+
+@media (max-width: 1024px) {
+    .header {
+        margin: 12px;
+        border-radius: 28px;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
 }
 
 @media (max-width: 760px) {
-  .header {
-    margin: 12px;
-    border-radius: 28px;
-    align-items: flex-start;
-    flex-direction: column;
-  }
+    .header {
+        flex-direction: column;
+    }
 }

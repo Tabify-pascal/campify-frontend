@@ -4,7 +4,9 @@
  * @since 2026-07-22
  */
 
+import { useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { Menu, X } from "lucide-react";
 
 import Button from "../../ui/Button/Button";
 import Header from "../Header/Header";
@@ -66,7 +68,8 @@ const navigationItems: NavigationItem[] = [
 
 /**
  * Provides the management layout with role-based navigation,
- * a logout option and a content area for nested admin routes.
+ * a responsive mobile menu, a logout option and a content
+ * area for nested admin routes.
  */
 export default function AdminLayout() {
     const navigate = useNavigate();
@@ -75,6 +78,22 @@ export default function AdminLayout() {
     const { data: auth } = useCurrentUser();
 
     const user = auth?.user;
+
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+    /**
+     * Toggles the visibility of the mobile navigation menu.
+     */
+    function toggleMenu() {
+        setIsMenuOpen((current) => !current);
+    }
+
+    /**
+     * Closes the mobile navigation menu after selecting a route.
+     */
+    function closeMenu() {
+        setIsMenuOpen(false);
+    }
 
     /**
      * Logs out the current user and redirects to the login page
@@ -115,46 +134,79 @@ export default function AdminLayout() {
 
             <div className={styles.layout}>
                 <aside className={styles.sidebar}>
-                    <div className={styles.brand}>
-                        <h1 className={styles.brandTitle}>
-                            Campify
-                        </h1>
+                    <div className={styles.sidebarHeader}>
+                        <div className={styles.brand}>
+                            <h1 className={styles.brandTitle}>
+                                Campify
+                            </h1>
 
-                        <p className={styles.brandText}>
-                            Beheeromgeving
-                        </p>
+                            <p className={styles.brandText}>
+                                Beheeromgeving
+                            </p>
+                        </div>
+
+                        <button
+                            type="button"
+                            className={styles.menuToggle}
+                            onClick={toggleMenu}
+                            aria-expanded={isMenuOpen}
+                            aria-controls="admin-navigation"
+                            aria-label={
+                                isMenuOpen
+                                    ? "Menu sluiten"
+                                    : "Menu openen"
+                            }
+                        >
+                            {isMenuOpen
+                                ? <X size={24} aria-hidden="true" />
+                                : <Menu size={24} aria-hidden="true" />}
+                        </button>
                     </div>
 
-                    <nav className={styles.navigation}>
-                        {user &&
-                            navigationItems
-                                .filter((item) =>
-                                    item.roles.includes(user.role)
-                                )
-                                .map((item) => (
-                                    <NavLink
-                                        key={item.to}
-                                        to={item.to}
-                                        end={item.to === "/admin"}
-                                        className={getNavLinkClass}
-                                    >
-                                        {item.label}
-                                    </NavLink>
-                                ))}
-                    </nav>
-
-                    <div className={styles.footer}>
-                        <Button
-                            as="button"
-                            type="button"
-                            className={styles.logoutButton}
-                            onClick={handleLogout}
-                            disabled={logoutMutation.isPending}
+                    <div
+                        id="admin-navigation"
+                        className={[
+                            styles.menuContent,
+                            isMenuOpen ? styles.menuOpen : "",
+                        ]
+                            .filter(Boolean)
+                            .join(" ")}
+                    >
+                        <nav
+                            className={styles.navigation}
+                            aria-label="Beheernavigatie"
                         >
-                            {logoutMutation.isPending
-                                ? "Uitloggen..."
-                                : "Uitloggen"}
-                        </Button>
+                            {user &&
+                                navigationItems
+                                    .filter((item) =>
+                                        item.roles.includes(user.role)
+                                    )
+                                    .map((item) => (
+                                        <NavLink
+                                            key={item.to}
+                                            to={item.to}
+                                            end={item.to === "/admin"}
+                                            className={getNavLinkClass}
+                                            onClick={closeMenu}
+                                        >
+                                            {item.label}
+                                        </NavLink>
+                                    ))}
+                        </nav>
+
+                        <div className={styles.footer}>
+                            <Button
+                                as="button"
+                                type="button"
+                                className={styles.logoutButton}
+                                onClick={handleLogout}
+                                disabled={logoutMutation.isPending}
+                            >
+                                {logoutMutation.isPending
+                                    ? "Uitloggen..."
+                                    : "Uitloggen"}
+                            </Button>
+                        </div>
                     </div>
                 </aside>
 
